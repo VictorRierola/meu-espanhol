@@ -85,7 +85,7 @@ function Block({ b, id, n, ans, set, shown }) {
 export const Blocks = ({ blocks, ans, set, shown, pre = "" }) => blocks.map((b, i) => <Block key={pre + i} b={b} id={`${pre}${i}`} n={i + 1} ans={ans} set={set} shown={shown} />);
 
 /** Exercício completo: responder, corrigir, tentar de novo. Em branco conta como erro. */
-export function Activity({ blocks, id, after, next }) {
+export function Activity({ blocks, id, after, next, skills, onResult }) {
   const app = useApp();
   const [ans, setAns] = useState({});
   const [shown, setShown] = useState(false);
@@ -94,7 +94,8 @@ export function Activity({ blocks, id, after, next }) {
   const res = grade(blocks, ans), good = res.filter(Boolean).length;
   const check = () => {
     setShown(true);
-    if (!counted.current) { counted.current = true; res.forEach((correct) => app.answer({ correct })); }
+    if (!counted.current) { counted.current = true; res.forEach((correct) => app.answer({ correct, skills })); }
+    onResult?.(good / res.length);
     if (id) app.markDone(`ex:${id}`, good / res.length);
     setTimeout(() => box.current?.focus({ preventScroll: false }), 0);
   };

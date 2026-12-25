@@ -15,7 +15,7 @@ import { ALL_VERBS, conj, PERSONS, verbOf } from "./logic/tempos.js";
 import { Acc, Errors, ex, LEVELS, Own, Rich, Table } from "./parts.jsx";
 import { LevelPick } from "./pratica.jsx";
 
-const Theory = ({ parts }) => parts.map((p) => (
+export const Theory = ({ parts }) => parts.map((p) => (
   <section key={p.h} className="mb-7"><h2 className="mb-2">{p.h}</h2>
     {p.p && <p className="max-w-[65ch] mb-3"><Rich>{p.p}</Rich></p>}
     {p.table && <Table label={p.h} head={p.table[0]} rows={p.table.slice(1)} />}

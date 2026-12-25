@@ -16,7 +16,10 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs --watch",
-    "validate": "node scripts/validate-content.mjs && node scripts/validate-exames.mjs",
+    "validate": "node scripts/validate-content.mjs && node scripts/validate-exames.mjs && node scripts/validate-ruta.mjs",
+    "cobertura": "node scripts/validate-ruta.mjs --matriz",
+    "test:ruta": "node tests/ruta.mjs",
+    "test:nivel": "node tests/nivelamento.mjs",
     "test:screens": "node tests/screens.mjs",
     "test:flows": "node tests/flows.mjs",
     "build:web": "node scripts/build-web.mjs",

@@ -37,6 +37,14 @@ Rotas em `#/exames/...`. Entradas: aba Exames no menu (`NAV` em `src/app.jsx`), 
 
 Testes: `node scripts/validate-exames.mjs`, `node tests/exames-telas.mjs <375|768|1280>`, `node tests/exames-fluxos.mjs <gabaritos|resto>`, `node tests/exames-contraste.mjs`. `node tests/exames-regressao.mjs <largura>` compara as telas antigas com `work/baseline`. No máximo 3 ao mesmo tempo: mais do que isso esgota a memória e dá falsos erros.
 
+## Mi ruta de aprendizaje (`src/ruta/`)
+Rotas `#/aprender/rota`, `/A1`…`/C2`, `/modulo/<id>`, `/modulo/<id>/avaliacao` e `/avaliacao/<nível>`. Entradas: painel em Hoje e aba em Aprender.
+- `data/<nível>.js`: 93 módulos num formato de texto, explicado e lido por `leitor.js`. A primeira alternativa é a certa.
+- `percurso.js`: ordem, estados, desbloqueio e recomendações. `paginas.jsx`: telas. `estilos.js`: CSS com prefixo `.rt-`.
+- Progresso em `done`: `mt:` explicação, `m:` exercícios, `me:` melhor avaliação, `mf:` data da aprovação (revisão após 30 dias), `nv:` avaliação do nível. Não mudar os ids dos módulos: apagaria o progresso.
+- A prova de nível usa `src/data/nivelamento.js` e `buildPlacement` em `engine.js`.
+- Testes: `node tests/ruta.mjs <níveis|geral>` (grava `docs/recorrido/`), `node tests/nivelamento.mjs`; depois `npm run cobertura` refaz `docs/COBERTURA.md`.
+
 ## Versão web e contas (`src/cloud/`)
 - `npm run build` gera o arquivo único, sem contas (`__CLOUD__` é `null`). `npm run build:web` gera `dist-web/` com contas; lê `FIREBASE_*` do `.env`.
 - `account.js`: sessão e sincronização. `merge.js`: junta aparelhos (contadores = nuvem + local - base). `firebase.js`: único arquivo que importa o Firebase. `drafts.js`: rascunhos por conta.

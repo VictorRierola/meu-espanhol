@@ -42,7 +42,7 @@ const G = {
   },
   async nivelamento() {
     const { page } = await open(b, { data: null }); await page.goto(URL0); await page.getByRole("button", { name: /Não sei dizer/ }).click();
-    for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Não sei" }).click();
+    for (let i = 0; i < 9 && !(await page.getByText(/^Seu nível/).count()); i++) { await page.getByRole("button", { name: "Não sei" }).click(); await page.waitForTimeout(30); }
     ok(await page.getByText("Seu nível: A1").count() === 1, "nivelamento sem acertos dá A1");
     await page.getByRole("button", { name: "Voltar" }).click(); ok(await page.getByRole("heading", { name: /Quanto espanhol/ }).count() === 1, "voltar funciona");
   },
@@ -86,7 +86,7 @@ const G = {
   },
   async contraste() {
     const { page } = await open(b); const seen = new Set();
-    for (const r of ["hoje", "aprender", "aprender/tema/ser-estar", "aprender/tema/presente", "praticar", "biblioteca/verbos/ser", "biblioteca/vocabulario/Comida", "progresso", "ajustes", "praticar/conversas/cafe", "praticar/escrita/wr-1", "praticar/sessao/skill/ser-estar"]) { await goTo(page, r).catch(() => {}); (await page.evaluate(() => {
+    for (const r of ["hoje", "aprender", "aprender/rota", "aprender/rota/A1", "aprender/rota/modulo/b1-cambio", "aprender/rota/modulo/a1-gustar/avaliacao", "aprender/rota/avaliacao/A1", "aprender/tema/ser-estar", "aprender/tema/presente", "praticar", "biblioteca/verbos/ser", "biblioteca/vocabulario/Comida", "progresso", "ajustes", "praticar/conversas/cafe", "praticar/escrita/wr-1", "praticar/sessao/skill/ser-estar"]) { await goTo(page, r).catch(() => {}); (await page.evaluate(() => {
       const px = (c) => { const x = document.createElement("canvas").getContext("2d"); x.fillStyle = c; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data]; }; const L = (c) => c.slice(0, 3).map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
       const out = []; for (const e of document.querySelectorAll("#root *")) { if (![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || e.closest(".vh,[aria-hidden],:disabled,svg")) continue; const s = getComputedStyle(e); let p = e, bg; while (p) { const c = px(getComputedStyle(p).backgroundColor); if (c[3] > 250) { bg = c; break; } p = p.parentElement; } const a = L(px(s.color)), d = L(bg || [255, 255, 255]); const ratio = (Math.max(a, d) + .05) / (Math.min(a, d) + .05); const big = parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.66 && s.fontWeight >= 700); if (ratio < (big ? 3 : 4.5)) out.push(`${e.tagName}.${e.className} "${e.textContent.slice(0, 20)}" ${ratio.toFixed(2)}`); } return out; })).forEach((x) => seen.add(r + " " + x)); }
     ok(!seen.size, "contraste AA " + [...seen].slice(0, 12).join(" | "));

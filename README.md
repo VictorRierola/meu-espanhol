@@ -4,6 +4,8 @@
 
 Curso de español para brasileños, del A1 al C2, con preparación para DELE, SIELE y CCSE. La interfaz está en portugués de Brasil y funciona en cualquier navegador, en móvil y en ordenador.
 
+- **Mi ruta de aprendizaje**: 93 módulos ordenados del A1 al C2, con explicación, ejemplos, errores frecuentes, vocabulario, verbos, ejercicios con solución, práctica de las cuatro destrezas y evaluación. Cada nivel tiene su evaluación final. La matriz está en [docs/COBERTURA.md](docs/COBERTURA.md).
+- Prueba de nivel con gramática, vocabulario, verbos, lectura, escucha y uso.
 - Camino guiado de 28 unidades: teoría, ejercicios, lectura, escucha y conversaciones.
 - 1.478 palabras con repetición espaciada, y conjugación de verbos en contexto.
 - Sección de exámenes: información con fuentes oficiales y simulacros. Los ejercicios son originales, no oficiales.
@@ -65,6 +67,9 @@ node tests/flows.mjs sessoes               # inicio, nivelamento, sessoes, dados
 node tests/exames-telas.mjs 375
 node tests/exames-fluxos.mjs gabaritos     # o resto
 node tests/juntar.mjs                      # fusión del progreso entre dispositivos
+node tests/ruta.mjs A1 A2                  # recorre los módulos como alumno; también geral
+node tests/nivelamento.mjs                 # prueba de nivel
+npm run cobertura                          # rehace docs/COBERTURA.md
 ```
 
 ### Probar las cuentas
@@ -83,5 +88,6 @@ Grupos: `regras` (aislamiento entre usuarios), `percurso`, `aparelhos`, `conta` 
 - `src/data/`: contenido. `src/data/c2.js` es la etapa C2.
 - `src/logic/`: sesiones, repetición espaciada, progreso y conjugación.
 - `src/exames/`: sección de exámenes oficiales.
+- `src/ruta/`: ruta de aprendizaje A1–C2.
 - `src/cloud/`: cuentas, sincronización y fusión del progreso.
 - `src/pages/`, `src/ui/`, `src/views/`: pantallas y componentes.

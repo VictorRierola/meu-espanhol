@@ -1,5 +1,6 @@
 import { GRAMMAR_DRILLS } from "../data/grammar-drills.js";
 import { GRAMMAR_DRILLS_2 } from "../data/grammar-drills-2.js";
+import { NIVEL } from "../data/nivelamento.js";
 import { SKILL_BY_ID } from "../data/skills.js";
 import { LEVELS } from "../data/units.js";
 import { VERBS } from "../data/verbs.js";
@@ -267,13 +268,17 @@ export function buildExam(level, variant) {
   const verbs = compact(sample(upTo(VERBS, level), 6).map((v) => verbItem(v, pick(t).id, { variant, typed: false }))).slice(0, 3);
   return shuffle([...spread, ...words, ...verbs]);
 }
-/** Nivelamento: três perguntas por nível, do mais fácil ao mais difícil. */
-export function buildPlacement() {
+const LABEL = { ler: "Leia e responda", ouvir: "Escute e responda", uso: "Escolha o que se diz nessa situação" };
+/** Nivelamento: por nível, duas de gramática, uma de verbo, uma de vocabulário, leitura, escuta (se houver voz) e uso prático. */
+export function buildPlacement(audio = true) {
   const skills = ["lexico-tematico"];
-  return LEVELS.slice(0, 4).map((level) => {
+  return LEVELS.map((level) => {
     const ds = shuffle(GRAMMAR_DRILLS.concat(GRAMMAR_DRILLS_2).filter((d) => d.level === level && d.type === "choice"));
     const used = new Set();
     const g = ds.filter((d) => !used.has(d.skill) && used.add(d.skill)).slice(0, 2).map(drillItem);
-    return { level, items: [...g, { ...wordItem.pt2es(pick(VOCAB.filter((v) => v.level === level && typeable(v)))), skills }] };
+    const tenses = TENSES.filter((t) => t.level === (level > "B1" ? "B1" : level) && t.id !== "imperativo");
+    const verb = compact(sample(upTo(VERBS, level), 8).map((v) => tenses.length && verbItem(v, pick(tenses).id, { variant: "lat", typed: false }))).slice(0, 1);
+    const more = NIVEL[level].filter((x) => audio || x.kind !== "ouvir").map((x) => ({ prompt: LABEL[x.kind], text: x.kind === "ler" ? x.text : null, heard: x.kind === "ouvir" ? x.text : null, q: x.q, qLang: "es", options: shuffle(x.o), answer: x.o[0] }));
+    return { level, items: [...g, { ...wordItem.pt2es(pick(VOCAB.filter((v) => v.level === level && typeable(v)))), skills }, ...verb, ...more] };
   });
 }

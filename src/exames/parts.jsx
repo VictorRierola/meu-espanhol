@@ -17,7 +17,7 @@ export function Table({ head, rows, stack, label, es }) {
     <div className={stack ? "" : "ex-scroll"} {...(stack ? {} : { tabIndex: 0, role: "region", "aria-label": label })}>
       <table className={`ex-table ${stack ? "ex-stack" : ""}`}>
         {head && <thead><tr>{head.map((h, i) => <th key={i} scope="col">{h || <span className="vh">Item</span>}</th>)}</tr></thead>}
-        <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => (j === 0 ? <th key={j} scope="row" lang={es ? "es" : undefined}>{c}</th> : <td key={j} data-l={stack && head?.[j]}>{typeof c === "string" ? <Rich>{c}</Rich> : c}</td>))}</tr>)}</tbody>
+        <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => (j === 0 ? <th key={j} scope="row" lang={es ? "es" : undefined}>{typeof c === "string" ? <Rich>{c}</Rich> : c}</th> : <td key={j} data-l={stack && head?.[j]}>{typeof c === "string" ? <Rich>{c}</Rich> : c}</td>))}</tr>)}</tbody>
       </table>
     </div>
   );

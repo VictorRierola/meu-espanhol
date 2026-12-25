@@ -48,7 +48,7 @@ const NextLink = ({ kind, items, a }) => { const n = items[items.indexOf(a) + 1]
 const After = ({ a }) => (
   <Section title="Para levar deste texto"><div className="grid gap-4 max-w-[46rem]"><div className="note note-plain"><p className="note-h">Gramática</p><p><Rich>{a.grammar}</Rich></p></div><div className="note note-warn"><p className="note-h">Erro comum</p><p><Rich>{a.trap}</Rich></p></div></div></Section>
 );
-const Body = ({ a }) => <div className="reader panel" lang="es">{a.body.map((t, i) => <p key={i}>{t.split(/\{(\d)\}/).map((s, k) => (k % 2 ? <b key={k} style={{ color: "var(--cobalt)" }}>[Hueco {s}]</b> : <Rich key={k}>{s}</Rich>))}</p>)}</div>;
+export const Body = ({ a }) => <div className="reader panel" lang="es">{a.body.map((t, i) => <p key={i}>{t.split(/\{(\d)\}/).map((s, k) => (k % 2 ? <b key={k} style={{ color: "var(--cobalt)" }}>[Hueco {s}]</b> : <Rich key={k}>{s}</Rich>))}</p>)}</div>;
 export function ReadPage({ id }) {
   const a = LEITURA.find((x) => x.id === id);
   if (!a) return <NotFound />;
@@ -61,7 +61,7 @@ export function ReadPage({ id }) {
     </Page>
   );
 }
-function Player({ a, max }) {
+export function Player({ a, max }) {
   const voice = useContext(VoiceContext);
   const [plays, setPlays] = useState(0);
   useEffect(() => stopSpeaking, []);

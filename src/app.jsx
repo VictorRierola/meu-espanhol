@@ -12,6 +12,7 @@ import { Onboarding, PlacementPage } from "./pages/onboarding.jsx";
 import { ClockPage, ClozeList, ClozePage, ConjugationPage, PracticePage, SessionPage } from "./pages/practice.jsx";
 import { ProgressPage, SettingsPage } from "./pages/progress.jsx";
 import { ListenList, ListenPage, ProduceList, ProducePage, ReadingList, ReadingPage, TalkList, TalkPage } from "./pages/skills.jsx";
+import { RouteArea } from "./ruta/paginas.jsx";
 import { TodayPage } from "./pages/today.jsx";
 import { UnitPage } from "./pages/unit.jsx";
 import { Award, BookOpen, CalendarDays, Dumbbell, Library, Target } from "./ui/icons.jsx";
@@ -21,6 +22,7 @@ import { VoiceContext } from "./ui/speak.jsx";
 const NAV = [["hoje", "Hoje", CalendarDays], ["aprender", "Aprender", BookOpen], ["praticar", "Praticar", Dumbbell], ["exames", "Exames", Award], ["biblioteca", "Biblioteca", Library], ["progresso", "Progresso", Target]];
 
 function screen([a, b, c, d, e]) {
+  if (a === "aprender" && b === "rota") return <RouteArea parts={[c, d, e]} />;
   if (a === "hoje") return <TodayPage />;
   if (a === "aprender") return !b ? <PathPage /> : b === "teoria" ? <TheoryPage /> : b === "unidade" ? <UnitPage id={c} /> : b === "tema" ? <TopicPage id={c} unitId={d} /> : <NotFound />;
   if (a === "praticar") {

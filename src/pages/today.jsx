@@ -3,6 +3,7 @@ import { VOCAB } from "../data/vocab.js";
 import { dayKey, daysAgo, todayKey } from "../logic/dates.js";
 import { AccountNudge } from "./account.jsx";
 import { ExamsToday } from "../exames/index.jsx";
+import { RouteToday } from "../ruta/paginas.jsx";
 import { newWords, reviewCount } from "../logic/engine.js";
 import { computeStreak, currentUnit, unitProgress, useApp, weakSkills } from "../logic/progress.js";
 import { LinkRow, Meter, Page, Rows, Section, Tag } from "../ui/kit.jsx";
@@ -53,6 +54,7 @@ export function TodayPage() {
           </div>
         </section>
       </div>
+      <RouteToday />
       <AccountNudge />
       <ExamsToday />
 

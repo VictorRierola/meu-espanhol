@@ -16,7 +16,7 @@ import { NotFound } from "./misc.jsx";
 
 export const LearnTabs = ({ at }) => (
   <Sub label="Aprender">
-    {[["caminho", "Caminho", to("aprender")], ["teoria", "Toda a teoria", to("aprender", "teoria")], ["videos", "Vídeos", to("biblioteca", "videos")]].map(([id, label, href]) => <a key={id} href={href} aria-current={at === id ? "page" : undefined}>{label}</a>)}
+    {[["caminho", "Caminho", to("aprender")], ["rota", "Mi ruta", to("aprender", "rota")], ["teoria", "Toda a teoria", to("aprender", "teoria")], ["videos", "Vídeos", to("biblioteca", "videos")]].map(([id, label, href]) => <a key={id} href={href} aria-current={at === id ? "page" : undefined}>{label}</a>)}
   </Sub>
 );
 
@@ -69,6 +69,8 @@ export function TheoryPage() {
 }
 
 const VIEWS = { pron: PronunciaBlock, gram: GrammarView, ref: ReferenceView, tense: TensesView, comm: CommunicationView };
+/** Só a explicação de um tema, para mostrar dentro de outra tela. */
+export const TopicView = ({ id }) => { const View = VIEWS[TOPIC_BY_ID[id].view]; return <TopicContext.Provider value={id}><View /></TopicContext.Provider>; };
 export function TopicPage({ id, unitId }) {
   const app = useApp();
   const t = TOPIC_BY_ID[id];

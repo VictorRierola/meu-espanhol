@@ -2,7 +2,7 @@
 import { execFileSync as run } from "node:child_process"; import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), index = path.join(root, ".git", "index-pages");
 const show = { cwd: root, stdio: "inherit" };
-for (const s of ["validate-content.mjs", "validate-exames.mjs"]) run(process.execPath, ["scripts/" + s], show);
+for (const s of ["validate-content.mjs", "validate-exames.mjs", "validate-ruta.mjs"]) run(process.execPath, ["scripts/" + s], show);
 run(process.execPath, ["scripts/build-web.mjs", "--paginas"], show);
 fs.writeFileSync(path.join(root, "dist-pages/.nojekyll"), "");
 // Um índice à parte: a cópia de trabalho e a ramificação atual ficam como estão.
