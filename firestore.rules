@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Cada pessoa só alcança o próprio documento. O resto do banco fica fechado.
+    match /users/{uid} {
+      function owner() { return request.auth != null && request.auth.uid == uid; }
+      function valid() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['v', 'rev', 'progress', 'drafts', 'updatedAt'])
+          && d.keys().hasAll(['v', 'rev', 'progress', 'drafts', 'updatedAt'])
+          && d.v == 1 && d.rev is int
+          && d.progress is string && d.progress.size() <= 700000
+          && d.drafts is string && d.drafts.size() <= 200000
+          && d.updatedAt == request.time;
+      }
+      allow get, delete: if owner();
+      allow create: if owner() && valid() && request.resource.data.rev == 1;
+      // A revisão sobe de um em um: um aparelho desatualizado não apaga o trabalho de outro.
+      allow update: if owner() && valid() && request.resource.data.rev == resource.data.rev + 1;
+    }
+  }
+}

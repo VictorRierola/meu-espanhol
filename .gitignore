@@ -1,0 +1,13 @@
+node_modules/
+work/
+shots/
+.playwright-mcp/
+dist/
+dist-web/
+dist-web-teste/
+original/
+.env
+.env.*
+!.env.example
+.vercel/
+*.log
