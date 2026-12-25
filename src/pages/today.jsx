@@ -6,7 +6,7 @@ import { ExamsToday } from "../exames/index.jsx";
 import { RouteToday } from "../ruta/paginas.jsx";
 import { newWords, reviewCount } from "../logic/engine.js";
 import { computeStreak, currentUnit, unitProgress, useApp, weakSkills } from "../logic/progress.js";
-import { LinkRow, Meter, Page, Rows, Section, Tag } from "../ui/kit.jsx";
+import { LinkRow, Meter, Page, Rows, STUDENT, Section, Tag } from "../ui/kit.jsx";
 import { to } from "../ui/route.js";
 import { SpeakButton } from "../ui/speak.jsx";
 import { StepRows } from "./unit.jsx";
@@ -28,6 +28,7 @@ export function TodayPage() {
   const first = p.exercises.total === 0;
   const met = done >= goal;
   return (
+    <><p className="brand-top">Meu Espanhol <span>para {STUDENT}</span></p>
     <Page title={first ? "Comece por aqui" : met ? "Meta de hoje cumprida" : "Hoje"}>
       <div className="grid gap-5 lg:grid-cols-[1.6fr_1fr]">
         <section className="today">
@@ -77,6 +78,6 @@ export function TodayPage() {
           </div>
         </Section>
       </div>
-    </Page>
+    </Page></>
   );
 }

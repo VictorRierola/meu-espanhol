@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { writeDrafts } from "../cloud/drafts.js";
 import { ALL_SKILLS } from "../data/skills.js";
 import { UNITS } from "../data/units.js";
 import { DAY, dayKey, daysAgo, startOfDay, todayKey } from "./dates.js";
@@ -217,7 +218,8 @@ export function useProgressStore(startUid = null) {
       toggleVerb: (inf) => update((p) => toggle(p, "learnedVerbs", "b:", inf)),
       examResult: (r) => update((p) => ({ ...p, examHistory: [...p.examHistory, { ...r, date: Date.now() }].slice(-20) })),
       setSettings: (s) => update((p) => ({ ...p, settings: { ...p.settings, ...s } })),
-      reset: () => update((p) => ({ ...emptyProgress(), settings: { ...p.settings }, resetAt: Date.now() })),
+      /** Volta ao primeiro dia: progresso, ajustes e rascunhos de escrita. */
+      reset: () => { writeDrafts({}); update(() => ({ ...emptyProgress(), resetAt: Date.now() })); flush(); },
       importData: (raw) => {
         const d = obj(raw);
         if (!("srs" in d || "learnedVocab" in d || "exercises" in d)) return false;

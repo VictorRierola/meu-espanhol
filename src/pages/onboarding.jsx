@@ -3,7 +3,7 @@ import { useAccount } from "../cloud/account.js";
 import { buildPlacement } from "../logic/engine.js";
 import { useApp } from "../logic/progress.js";
 import { speak, stopSpeaking } from "../logic/speech.js";
-import { Meter } from "../ui/kit.jsx";
+import { Meter, STUDENT } from "../ui/kit.jsx";
 import { GapText } from "../ui/player.jsx";
 import { go, to } from "../ui/route.js";
 import { Volume2 } from "../ui/icons.jsx";
@@ -29,7 +29,7 @@ export function Placement({ onResult, onCancel }) {
   return (
     <main className="stage"><div className="stage-top"><div className="flex-1"><Meter value={before(b) + i} max={total} label="Nivelamento" /></div><button type="button" className="link min-h-[2.75rem]" onClick={onCancel}>Escolher sozinho</button></div>
       <div className="stage-body"><div className="glyph" aria-hidden="true">¿</div><div><p className="soft">{q.prompt}. Não chute: “Não sei” também ajuda.</p><h1 ref={head} tabIndex={-1} className="ask" lang={q.qLang === "es" ? "es" : "pt-BR"}>{q.q.includes("___") ? <GapText text={q.q} /> : q.q}</h1></div>
-        {q.text && <p className="full panel es text-xl" lang="es">{q.text}</p>}{q.heard && (voice ? <p className="full flex items-center gap-4"><button type="button" className="listen-big" aria-label="Ouvir a frase" onClick={() => speak(q.heard)}><Volume2 size={36} aria-hidden="true" /></button><span>Ouça quantas vezes quiser.</span></p> : <p className="full panel es text-xl" lang="es">{q.heard}</p>)}
+        {q.text && <p className="full panel es text-xl mt-8" lang="es">{q.text}</p>}{q.heard && (voice ? <p className="full flex items-center gap-4 mt-8"><button type="button" className="listen-big" aria-label="Ouvir a frase" onClick={() => speak(q.heard)}><Volume2 size={36} aria-hidden="true" /></button><span>Ouça quantas vezes quiser.</span></p> : <p className="full panel es text-xl mt-8" lang="es">{q.heard}</p>)}
         <div className="full opts">{q.options.map((o) => <button key={o} type="button" className="opt" onClick={() => answer(o)}><span lang="es">{o}</span></button>)}<button type="button" className="opt soft" onClick={() => answer(null)}>Não sei</button></div></div></main>
   );
 }
@@ -52,7 +52,7 @@ export function Onboarding() {
   return (
     <main className="stage"><div className="stage-body">
       <div className="glyph" aria-hidden="true">{step === 0 ? "¡" : "¿"}</div>
-      <div>{step === 0 && <><p className="text-lg mb-1">Meu Espanhol{returning ? ". Seu progresso está guardado." : ""}</p><h1 ref={head} tabIndex={-1}>Quanto espanhol você já sabe?</h1></>}
+      <div>{step === 0 && <><p className="text-lg mb-1">Meu Espanhol para {STUDENT}{returning ? ". Seu progresso está guardado." : ""}</p><h1 ref={head} tabIndex={-1}>Quanto espanhol você já sabe?</h1></>}
         {step === 1 && <><p className="text-lg mb-1">{found ? `Seu nível: ${found}. Dá para mudar depois.` : `Vamos começar no ${level}.`}</p><h1 ref={head} tabIndex={-1}>Quanto quer estudar por dia?</h1></>}
         {step === 2 && <><p className="text-lg mb-1">Última pergunta</p><h1 ref={head} tabIndex={-1}>Qual espanhol interessa mais?</h1></>}</div>
       <div className="full opts">

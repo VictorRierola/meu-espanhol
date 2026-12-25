@@ -32,6 +32,7 @@ h2 { font-size: 1.35rem; font-weight: 700; line-height: 1.25; }
 .nav a[aria-current] { color: var(--cobalt); font-weight: 700; box-shadow: inset 0 3px var(--cobalt); }
 @media (max-width: 374px) { .nav a { font-size: .6875rem; } }
 .nav .brand, .nav-foot { display: none; }
+.brand-top { margin-bottom: .6rem; font-weight: 700; } .brand-top span { font-weight: 500; color: var(--soft); }
 .main { max-width: 62rem; margin: 0 auto; padding: 1.25rem 1.1rem 7rem; }
 @media (min-width: 900px) {
   .app { display: grid; grid-template-columns: 14.5rem 1fr; }
@@ -41,6 +42,8 @@ h2 { font-size: 1.35rem; font-weight: 700; line-height: 1.25; }
   .nav a:hover { background: var(--wash); }
   .nav a[aria-current] { background: var(--cobalt); color: #fff; box-shadow: none; }
   .nav .brand, .nav .brand:hover { display: block; background: none; color: var(--ink); font-size: 1.45rem; font-weight: 800; padding: 0 .8rem 1.6rem; line-height: 1; }
+  .brand small { display: block; margin-top: .4rem; font-size: 1rem; font-weight: 600; line-height: 1.25; color: var(--soft); }
+  .brand-top { display: none; }
   .nav-foot { display: block; margin-top: auto; padding: 0 .8rem; color: var(--soft); }
   .main { padding: 2.4rem 2.5rem 4rem; width: 100%; }
 }
@@ -139,6 +142,7 @@ button.opt:not(:disabled):hover { border-color: var(--cobalt); background: var(-
 .conj { width: 100%; } .conj th { text-align: left; font-weight: 400; color: var(--soft); padding: .1rem .5rem .1rem 0; } .conj td { font-weight: 700; } .conj tr { border-top: 1px solid var(--line); } .conj .say { width: 2.4rem; height: 2.4rem; } .conj small { display: block; font: 400 .9375rem/1.3 "Gabarito"; color: var(--soft); }
 .err { width: 100%; border-collapse: collapse; } .err th { text-align: left; font-weight: 600; color: var(--soft); } .err td, .err th { padding: .55rem .8rem .55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; } .err s { color: var(--no); text-decoration-thickness: 1px; } .err b { color: var(--ok); }
 @media (max-width: 639px) { .err thead { display: none; } .err tr { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); padding: .5rem 0; } .err td { border: 0; padding: .1rem .5rem .1rem 0; } .err td:last-child { grid-column: 1 / -1; } }
+.conj-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
 .ff { padding: 1rem 0; border-bottom: 1px solid var(--line); }
 
 /* leitura */

@@ -130,7 +130,7 @@ export function ClozePage({ id }) {
   const topic = topicForSkill(skill);
   return (
     <Page title={<span lang="es">{c.title}</span>} name={c.title} back={to("praticar", "lacunas")} lead={`Escolha a forma que completa cada lacuna. Tema: ${SKILL_BY_ID[skill]?.label.toLowerCase()}.`} aside={<Tag>{c.level}</Tag>}>
-      <div className="reader panel" lang="es">
+      <div className="reader panel" lang="es" style={checked ? undefined : { lineHeight: 2.3 }}>
         {c.text.split(/\{(\d+)\}/).map((part, k) => {
           if (k % 2 === 0) return <span key={k}>{part}</span>;
           const i = +part; const g = c.gaps[i]; const good = ans[i] === g.options[0];

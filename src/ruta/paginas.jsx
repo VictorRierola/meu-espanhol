@@ -24,7 +24,7 @@ import { AIMS, applyOf, currentLevel, currentModule, levelExam, levelState, LEVE
 
 const rota = (...p) => to("aprender", "rota", ...p);
 const mod = (m, ...p) => rota("modulo", m.id, ...p);
-const pct = (x) => `${Math.round(x * 100)}%`;
+const pct = (x) => `${x <= 0.01 ? 0 : Math.round(x * 100)}%`; // 0.01 só marca "feito" com zero acertos
 const TITLE = <span lang="es">Mi ruta de aprendizaje</span>;
 const StateTag = ({ s }) => (s === "novo" ? <span className="vh">{STATE[s][0]}</span> : <Tag tone={STATE[s][1]}>{STATE[s][0]}</Tag>);
 

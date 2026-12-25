@@ -48,8 +48,8 @@ const WordRow = React.memo(function WordRow({ v, known, onToggle }) {
     <div className="long">
       <div className="row !gap-1">
         <button type="button" className="grow flex items-center gap-3 text-left min-h-[2.75rem]" aria-expanded={open} onClick={() => setOpen(!open)}>
-          <span aria-hidden="true" className="text-xl w-7 text-center shrink-0">{v.emoji}</span>
-          <span><span lang="es" className="font-semibold block">{v.fr}</span><span className="soft block">{v.es}</span></span>
+          <span aria-hidden="true" className="text-xl min-w-7 whitespace-nowrap text-center shrink-0">{v.emoji}</span>
+          <span className="min-w-0 [overflow-wrap:anywhere]"><span lang="es" className="font-semibold block">{v.fr}</span><span className="soft block">{v.es}</span></span>
         </button>
         <SpeakButton text={v.fr} />
         <button type="button" className="min-h-[2.75rem] px-3 rounded-lg font-semibold inline-flex items-center gap-1" style={known ? { color: "var(--ok)", background: "var(--ok-wash)" } : { color: "var(--cobalt)" }} aria-pressed={known} aria-label={`Já sei: ${v.fr}`} onClick={() => onToggle(v.fr)}>{known && <Check size={16} aria-hidden="true" />}Já sei</button>

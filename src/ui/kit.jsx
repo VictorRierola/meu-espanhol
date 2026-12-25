@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, Check, X } from "./icons.jsx";
 
+/** Para quem o app foi feito. Aparece ao lado do nome. */
+export const STUDENT = "Clara M.A";
 export const Card = ({ children, className = "" }) => <div className={`panel ${className}`}>{children}</div>;
 export const Tag = ({ children, tone = "" }) => <span className={`tag ${tone}`}>{children}</span>;
 export const Meter = ({ value, max = 1, label, tone = "" }) => (

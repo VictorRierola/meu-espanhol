@@ -69,7 +69,7 @@ export function TensesView() {
           <div className="li">Futuro próximo combinado com marcador de tempo: <i lang="es">El tren sale en diez minutos.</i> (O trem sai em dez minutos)</div>
         </div>
         <div className="mb-4 soft">Aparece com: <span lang="es">ahora, hoy, todos los días, a menudo, en general, siempre, desde hace</span></div>
-        <div className="grid md:grid-cols-3 gap-3">
+        <div className="grid conj-grid gap-3">
           <VerbTableCard title="hablar (-ar)" sub="falar" rows={["hablo", "hablas", "habla", "hablamos", "habláis", "hablan"]} />
           <VerbTableCard title="comer (-er)" sub="comer" rows={["como", "comes", "come", "comemos", "coméis", "comen"]} />
           <VerbTableCard title="vivir (-ir)" sub="viver" rows={["vivo", "vives", "vive", "vivimos", "vivís", "viven"]} />
@@ -153,13 +153,13 @@ export function TensesView() {
             ("hablé, comí, fui"), não do composto.
           </p>
         </div>
-        <div className="grid md:grid-cols-3 gap-3">
+        <div className="grid conj-grid gap-3">
           <VerbTableCard title="hablar" sub="falar (indefinido)" rows={["hablé", "hablaste", "habló", "hablamos", "hablasteis", "hablaron"]} />
           <VerbTableCard title="comer" sub="comer (indefinido)" rows={["comí", "comiste", "comió", "comimos", "comisteis", "comieron"]} />
           <VerbTableCard title="vivir" sub="viver (indefinido)" rows={["viví", "viviste", "vivió", "vivimos", "vivisteis", "vivieron"]} />
         </div>
         <h2 className="th">Irregulares muito frequentes</h2>
-        <div className="grid md:grid-cols-3 gap-3">
+        <div className="grid conj-grid gap-3">
           <VerbTableCard title="ser / ir" sub="mesma forma para os dois!" rows={["fui", "fuiste", "fue", "fuimos", "fuisteis", "fueron"]} />
           <VerbTableCard title="tener" sub="ter" rows={["tuve", "tuviste", "tuvo", "tuvimos", "tuvisteis", "tuvieron"]} />
           <VerbTableCard title="estar" sub="estar" rows={["estuve", "estuviste", "estuvo", "estuvimos", "estuvisteis", "estuvieron"]} />
@@ -184,13 +184,13 @@ export function TensesView() {
           <div className="li">Duas ações simultâneas, ambas em andamento: <i lang="es">Mientras yo cocinaba, él ponía la mesa.</i> (Enquanto eu cozinhava, ele punha a mesa)</div>
         </div>
         <div className="mb-4 soft">Aparece com: <span lang="es">antes, siempre, todos los días (no passado), cuando era niño/a, mientras, normalmente</span></div>
-        <div className="grid md:grid-cols-3 gap-3 mb-4">
+        <div className="grid conj-grid gap-3 mb-4">
           <VerbTableCard title="hablar" sub="falar (imperfecto)" rows={["hablaba", "hablabas", "hablaba", "hablábamos", "hablabais", "hablaban"]} />
           <VerbTableCard title="comer" sub="comer (imperfecto)" rows={["comía", "comías", "comía", "comíamos", "comíais", "comían"]} />
           <VerbTableCard title="vivir" sub="viver (imperfecto)" rows={["vivía", "vivías", "vivía", "vivíamos", "vivíais", "vivían"]} />
         </div>
         <h2 className="th">Só três verbos são irregulares</h2>
-        <div className="grid md:grid-cols-3 gap-3">
+        <div className="grid conj-grid gap-3">
           <VerbTableCard title="ser" sub="ser" rows={["era", "eras", "era", "éramos", "erais", "eran"]} />
           <VerbTableCard title="ir" sub="ir" rows={["iba", "ibas", "iba", "íbamos", "ibais", "iban"]} />
           <VerbTableCard title="ver" sub="ver" rows={["veía", "veías", "veía", "veíamos", "veíais", "veían"]} />

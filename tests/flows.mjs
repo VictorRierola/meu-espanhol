@@ -58,8 +58,8 @@ const G = {
     await goTo(page, "biblioteca/verbos/hablar"); ok(!(await page.locator("main").innerText()).includes("vosotros"), "América Latina sem vosotros");
     await goTo(page, "ajustes"); const [d] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Salvar uma cópia" }).click()]);
     const f = path.join(os.tmpdir(), "me-teste.json"); await d.saveAs(f); ok(JSON.parse(fs.readFileSync(f, "utf8")).exercises.total === 50, "cópia salva é válida");
-    await page.getByRole("button", { name: "Apagar tudo" }).click(); await page.keyboard.press("Escape"); ok((await saved(page)).exercises.total === 50, "Esc no diálogo não apaga");
-    await page.getByRole("button", { name: "Apagar tudo" }).click(); await page.locator("dialog").getByRole("button", { name: "Apagar tudo" }).click(); s = await saved(page); ok(s.exercises.total === 0, "apagar zera");
+    await page.getByRole("button", { name: "Reiniciar tudo" }).click(); await page.keyboard.press("Escape"); ok((await saved(page)).exercises.total === 50, "Esc no diálogo não apaga");
+    await page.getByRole("button", { name: "Reiniciar tudo" }).click(); await page.locator("dialog").getByRole("button", { name: "Reiniciar tudo" }).click(); s = await saved(page); ok(s.exercises.total === 0, "apagar zera");
     if (!s.settings.onboarded) { await page.reload(); await page.waitForSelector("h1"); await page.getByRole("button", { name: /começando/ }).click(); await page.getByRole("button", { name: /10 respostas/ }).click(); await page.getByRole("button", { name: /Espanha/ }).click(); await goTo(page, "ajustes"); }
     fs.writeFileSync(f + ".bad", "oi"); await page.locator("input[type=file]").setInputFiles(f + ".bad"); await page.getByText("não é uma cópia").waitFor({ timeout: 3000 }); ok(true, "arquivo inválido é recusado");
     await page.locator("input[type=file]").setInputFiles(f); await page.getByRole("button", { name: "Substituir" }).click(); ok((await saved(page)).exercises.total === 50, "cópia restaurada");

@@ -16,6 +16,7 @@ import { RouteArea } from "./ruta/paginas.jsx";
 import { TodayPage } from "./pages/today.jsx";
 import { UnitPage } from "./pages/unit.jsx";
 import { Award, BookOpen, CalendarDays, Dumbbell, Library, Target } from "./ui/icons.jsx";
+import { STUDENT } from "./ui/kit.jsx";
 import { to, useRoute } from "./ui/route.js";
 import { VoiceContext } from "./ui/speak.jsx";
 
@@ -80,7 +81,7 @@ export function App() {
         <div className="app">
           <a href="#conteudo" className="skip" onClick={(e) => { e.preventDefault(); document.querySelector("h1")?.focus(); }}>Ir para o conteúdo</a>
           <nav className="nav" aria-label="Principal">
-            <a href={to("hoje")} className="brand">Meu Espanhol</a>
+            <a href={to("hoje")} className="brand">Meu Espanhol <small>para {STUDENT}</small></a>
             <ul role="list">{NAV.map(([id, label, Ico]) => <li key={id}><a href={to(id)} aria-current={at === id ? "page" : undefined}><Ico size={22} aria-hidden="true" />{label}</a></li>)}</ul>
             <div className="nav-foot">{streak > 0 && <p>{streak} {streak === 1 ? "dia seguido" : "dias seguidos"}</p>}<p>Nível {p.settings.level}</p>{account.enabled && <a className="link inline-block py-1" style={{ display: "inline-block", padding: ".35rem 0", margin: 0, background: "none", color: "var(--cobalt)", fontSize: "1rem" }} href={to("conta")}>{account.user ? account.user.name || "Minha conta" : "Entrar ou criar conta"}</a>}</div>
           </nav>
