@@ -4,6 +4,7 @@ shots/
 .playwright-mcp/
 dist/
 dist-web/
+dist-pages/
 dist-web-teste/
 original/
 .env

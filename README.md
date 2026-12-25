@@ -1,15 +1,17 @@
 # Meu Espanhol
 
+**Web: https://victorrierola.github.io/meu-espanhol/**
+
 Curso de español para brasileños, del A1 al C2, con preparación para DELE, SIELE y CCSE. La interfaz está en portugués de Brasil y funciona en cualquier navegador, en móvil y en ordenador.
 
 - Camino guiado de 28 unidades: teoría, ejercicios, lectura, escucha y conversaciones.
 - 1.478 palabras con repetición espaciada, y conjugación de verbos en contexto.
 - Sección de exámenes: información con fuentes oficiales y simulacros. Los ejercicios son originales, no oficiales.
-- Se puede usar sin cuenta. Con una cuenta gratuita, el progreso se guarda y se sincroniza entre dispositivos.
+- El progreso se guarda en el navegador y se puede exportar e importar. La versión con cuentas, que lo sincroniza entre dispositivos, está programada pero aún no publicada.
 
 ## Tecnología
 
-React 18, Tailwind CSS 3 y esbuild. Cuentas con Firebase Authentication y datos en Cloud Firestore. Alojamiento estático en Vercel. No hay servidor propio.
+React 18, Tailwind CSS 3 y esbuild. Cuentas con Firebase Authentication y datos en Cloud Firestore. La web pública es estática y se aloja en GitHub Pages, sin cuentas. No hay servidor propio.
 
 ## Instalar y desarrollar
 
@@ -38,7 +40,11 @@ npm run validate     # comprueba todo el contenido
 
 La clave web de Firebase viaja al navegador: identifica el proyecto y no da acceso a los datos. El acceso lo decide `firestore.rules`: cada persona solo puede leer y escribir su propio documento.
 
-## Publicar
+## Publicar en GitHub Pages
+
+`npm run publicar` valida el contenido, compila `dist-pages/` y la sube a la rama `gh-pages`, desde la que se sirve la web. En el repositorio, Settings > Pages debe apuntar a esa rama.
+
+## Publicar la versión con cuentas en Vercel
 
 ```bash
 npx vercel link
@@ -46,7 +52,7 @@ npx vercel build --prod
 npx vercel deploy --prebuilt --prod
 ```
 
-`vercel.json` define las rutas, la caché y las cabeceras de seguridad. Para publicar en cada `git push`, conecta el repositorio en Vercel y añade allí las cuatro variables.
+`vercel.json` define las rutas, la caché y las cabeceras de seguridad. Para publicarla también en cada `git push`, conecta el repositorio en Vercel y añade allí las cuatro variables.
 
 ## Pruebas
 

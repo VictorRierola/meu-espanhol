@@ -20,6 +20,8 @@
     "test:screens": "node tests/screens.mjs",
     "test:flows": "node tests/flows.mjs",
     "build:web": "node scripts/build-web.mjs",
+    "publicar": "node scripts/publicar.mjs",
+    "build:pages": "node scripts/build-web.mjs --paginas",
     "test:exames": "node tests/exames-fluxos.mjs resto",
     "test:contas": "node tests/juntar.mjs"
   },

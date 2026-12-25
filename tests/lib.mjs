@@ -1,7 +1,8 @@
 import { chromium } from "playwright-core";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-export const URL0 = pathToFileURL(path.resolve("dist/meu-espanhol.html")).href;
+// APP_URL permite passar as mesmas provas por uma web publicada.
+export const URL0 = process.env.APP_URL || pathToFileURL(path.resolve("dist/meu-espanhol.html")).href;
 export const launch = () => chromium.launch({ channel: "chrome", headless: true });
 export const KEY = "progreso-frances-v4";
 export const day = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };

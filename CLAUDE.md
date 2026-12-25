@@ -45,3 +45,4 @@ Testes: `node scripts/validate-exames.mjs`, `node tests/exames-telas.mjs <375|76
 - Serviço externo novo precisa entrar na Content-Security-Policy de `vercel.json`.
 - Etapa C2: `src/data/c2.js`, somada ao fim dos bancos.
 - Testes de contas: ver README. Nunca pôr segredos no código nem em commits.
+- Web pública: GitHub Pages, sem contas (`npm run build:pages` → `dist-pages/`, caminhos relativos). `npm run publicar` atualiza a ramificação `gh-pages`; push em `main` não publica. As provas aceitam `APP_URL=https://…`.
